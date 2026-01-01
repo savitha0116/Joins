@@ -1,0 +1,34 @@
+show databases;
+use sys;
+show tables;
+
+CREATE TABLE College (
+  CollegeID INT,
+  CollegeName VARCHAR(255),
+  Location VARCHAR(255)
+);
+
+CREATE TABLE Schools (
+  SchoolID INT,
+  SchoolName VARCHAR(255),
+  Location VARCHAR(255)
+);
+
+
+INSERT INTO College (CollegeID, CollegeName, Location) VALUES
+(1, 'Engineering College', 'Andhra'),
+(2, 'Medical College', 'Delhi'),
+(3, 'Arts College', 'Kerala');
+
+INSERT INTO Schools (SchoolID, SchoolName, Location) VALUES
+(101, 'Engineering School', 'Andhra '),
+(102, 'Medical School', 'Delhi'),
+(103, 'High School', 'Kerala');
+
+SELECT C.CollegeID, C.CollegeName, C.Location AS CollegeLocation, S.SchoolID, S.SchoolName, S.Location AS SchoolLocation
+FROM College C
+LEFT JOIN Schools S ON C.Location = S.Location
+UNION
+SELECT C.CollegeID, C.CollegeName, C.Location AS CollegeLocation, S.SchoolID, S.SchoolName, S.Location AS SchoolLocation
+FROM College C
+RIGHT JOIN Schools S ON C.Location = S.Location;
