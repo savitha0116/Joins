@@ -1,0 +1,31 @@
+show databases;
+use sys;
+show  tables;
+CREATE TABLE Shopping (
+  ProductID INT,
+  ProductName VARCHAR(255),
+  Price DECIMAL(10,2)
+);
+
+CREATE TABLE Orders (
+  OrderID INT,
+  ProductID INT,
+  Quantity INT
+);
+
+INSERT INTO Shopping (ProductID, ProductName, Price) VALUES
+(1, 'Milk', 2.99),
+(2, 'Bread', 1.99),
+(3, 'Eggs', 3.49),
+(4, 'Cheese', 5.99);
+
+INSERT INTO Orders (OrderID, ProductID, Quantity) VALUES
+(101, 1, 2),
+(102, 2, 1),
+(103, 1, 1);
+
+
+SELECT S.ProductID, S.ProductName, S.Price, O.OrderID, O.Quantity
+FROM Shopping S
+LEFT JOIN Orders O
+ON S.ProductID = O.ProductID;
